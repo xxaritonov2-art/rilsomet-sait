@@ -385,7 +385,7 @@ window.__BS = {igrat};
   const tel = f.elements.tel; tel.addEventListener('focus', () => { if (!tel.value) tel.value = '+7 '; }); tel.addEventListener('blur', () => { if (tel.value.trim() === '+7') tel.value = ''; });
   // Заявка уходит «почтальону» в Google (код — sait/priyom/apps-script.gs) и ложится строкой в таблицу «Рилсомёт — брони».
   // Так же, как анкета Content OS. Метка «откуда пришёл» — из ссылки: ?f=… или ?utm_source=…
-  const ZAYAVKI_URL = '';
+  const ZAYAVKI_URL = 'https://script.google.com/macros/s/AKfycbxWtDsdefbXO1jKhWkJnXLs8VzUOFAWx84wlBhx5ep91cQgFURx26Fvkl5EoxJsmrKV/exec';
   const q = new URLSearchParams(location.search);
   const otkuda = [q.get('f'), q.get('utm_source'), q.get('utm_campaign'), q.get('utm_content')].filter(Boolean).join(' / ') || (document.referrer ? 'с сайта ' + new URL(document.referrer).hostname : 'прямой заход');
   const knTekst = kn.textContent;
