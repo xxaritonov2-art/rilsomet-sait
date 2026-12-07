@@ -363,7 +363,7 @@ window.__BS = {igrat};
 <label class="pl"><span>Телеграм</span><input type="text" name="tg" placeholder="@ник" autocomplete="off" autocapitalize="off" required></label>
 <label class="pl"><span>Телефон</span><input type="tel" name="tel" placeholder="+7" inputmode="tel" autocomplete="tel" required></label>
 <div class="br-vyb"><span>Как монтируешь сейчас</span><div class="br-per" role="radiogroup"><button type="button" data-v="sam" role="radio" aria-checked="false">Сам</button><button type="button" data-v="mon" role="radio" aria-checked="false">Плачу монтажёру</button></div></div>
-<label class="br-sogl"><input type="checkbox" name="sogl" required><span>Согласен на обработку персональных данных по&nbsp;<a href="politika.html" target="_blank" rel="noopener">политике</a></span></label>
+<label class="br-sogl"><input type="checkbox" name="sogl" required><span>Согласен на&nbsp;<a href="soglasie.html" target="_blank" rel="noopener">обработку персональных данных</a> по&nbsp;<a href="politika.html" target="_blank" rel="noopener">политике</a></span></label>
 <input type="text" name="lovushka" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <button type="submit" class="kn" disabled>Занять место</button>
 </form>
@@ -387,7 +387,9 @@ window.__BS = {igrat};
   // Так же, как анкета Content OS. Метка «откуда пришёл» — из ссылки: ?f=… или ?utm_source=…
   const ZAYAVKI_URL = 'https://script.google.com/macros/s/AKfycbxWtDsdefbXO1jKhWkJnXLs8VzUOFAWx84wlBhx5ep91cQgFURx26Fvkl5EoxJsmrKV/exec';
   const q = new URLSearchParams(location.search);
-  const otkuda = [q.get('f'), q.get('utm_source'), q.get('utm_campaign'), q.get('utm_content')].filter(Boolean).join(' / ') || (document.referrer ? 'с сайта ' + new URL(document.referrer).hostname : 'прямой заход');
+  const proba = location.pathname.includes('-proba'); // проверочная копия сайта — заявки помечаются
+  const metka = [q.get('f'), q.get('utm_source'), q.get('utm_campaign'), q.get('utm_content')].filter(Boolean).join(' / ') || (document.referrer ? 'с сайта ' + new URL(document.referrer).hostname : 'прямой заход');
+  const otkuda = (proba ? 'проверочная копия · ' : '') + metka;
   const knTekst = kn.textContent;
   f.addEventListener('submit', async (e) => {
     e.preventDefault(); if (kn.disabled) return;
